@@ -27,79 +27,89 @@ const pillars = [
 
 export default function Excellence() {
   return (
-    <section id="excellence" className="py-24 bg-white relative overflow-hidden">
+    <section id="excellence" className="section-padding bg-white relative overflow-hidden noise-overlay">
       {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-[80px] pointer-events-none" />
+      
+      <div className="container-wide relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-primary font-bold tracking-widest uppercase text-sm mb-4">About RJ Sunsol</h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-slate-900 mb-8 leading-tight">
-              Pioneering the Solar Revolution with Global Standards
+            <div className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-[0.3em] text-xs mb-6">
+              Our Excellence
+            </div>
+            <h3 className="mb-8 font-black">
+              Pioneering the Solar Revolution with <span className="text-primary italic">Global Standards</span>
             </h3>
-            <p className="text-lg text-slate-600 mb-10 leading-relaxed">
-              With over two decades of expertise, RJ Sunsol Green Energy is committed to delivering world-class solar energy solutions. Our focus on engineering precision and quality procurement ensures that every project we undertake meets the highest global standards of efficiency and reliability.
+            <p className="text-grey-500 mb-10">
+              With over two decades of expertise, RJ Sunsol Green Energy is committed to delivering world-class solar energy solutions. 
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {pillars.map((pillar, index) => (
                 <motion.div 
                   key={pillar.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 + 0.5 }}
-                  className="bg-white p-6 rounded-2xl shadow-sm border border-primary/10"
+                  transition={{ delay: index * 0.1 + 0.3 }}
+                  className="group relative"
                 >
-                  <pillar.icon className="w-10 h-10 text-primary mb-4" />
-                  <h4 className="font-bold text-slate-900 mb-2">{pillar.title}</h4>
-                  <p className="text-sm text-slate-500">{pillar.desc}</p>
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+                      <pillar.icon className="w-6 h-6 text-primary group-hover:text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-grey-900 mb-1 tracking-tight">{pillar.title}</h4>
+                      <p className="text-sm text-grey-500 font-medium leading-normal">{pillar.desc}</p>
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
+          {/* New Image Side */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1 }}
             className="relative"
           >
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-3xl border-4 border-white/50 backdrop-blur-sm group">
               <img 
-                src="https://images.unsplash.com/photo-1559302995-f0a16a542dee?auto=format&fit=crop&q=80&w=1000" 
-                alt=""
-                aria-hidden="true"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                src="/excellence-bg.png" 
+                alt="Solar Farm"
+                className="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[2s]"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-grey-900/60 via-transparent to-transparent" />
             </div>
             
-            {/* Floating Card */}
+            {/* Stats Overlay */}
             <motion.div 
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -bottom-8 -left-8 bg-white p-8 rounded-2xl shadow-xl border border-slate-100 max-w-xs hidden md:block"
+              initial={{ x: 30, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              className="absolute -bottom-6 -right-6 bg-white/40 backdrop-blur-2xl p-8 rounded-[32px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] border border-white/60 max-w-[280px]"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/30">
                   <CheckCircle2 className="text-white w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900">99.8%</div>
-                  <div className="text-xs text-slate-500 uppercase font-bold">Plant Uptime</div>
+                  <div className="text-3xl font-black text-grey-900 tracking-tighter">99.8%</div>
+                  <div className="text-[9px] text-grey-400 uppercase font-black tracking-widest leading-none">Plant Uptime</div>
                 </div>
               </div>
-              <p className="text-sm text-slate-600">
-                Our rigorous quality standards ensure industry-leading performance and reliability.
+              <p className="text-grey-600 font-medium leading-relaxed text-[12px]">
+                Our rigorous quality standards ensure industry-leading performance and long-term asset reliability.
               </p>
             </motion.div>
           </motion.div>

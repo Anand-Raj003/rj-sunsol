@@ -9,13 +9,14 @@ import SolarBenefits from '../components/SolarBenefits';
 import AfterSalesSupport from '../components/AfterSalesSupport';
 import Excellence from '../components/Excellence';
 import Impact from '../components/Impact';
+import TrustStrip from '../components/TrustStrip';
 
 export default function Home() {
   return (
     <main className="flex-grow">
       <Hero />
+      <TrustStrip />
       <WhatWeDo />
-      <CoreCapabilities />
       <HowWeDeliver />
       <Services />
       <WhyChooseUs />

@@ -1,64 +1,95 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CheckCircle, ArrowRight, Cog, Truck, PieChart, ShieldCheck, Zap, Layers } from 'lucide-react';
+
+const activities = [
+  {
+    title: "Engineering & System Design",
+    desc: "Data-driven design strategies tailored to maximize system efficiency and long-term output. High-precision 3D modeling for optimal placement.",
+    icon: Cog,
+    color: "bg-emerald-500"
+  },
+  {
+    title: "Procurement & Supply Chain",
+    desc: "Strategic sourcing of high-performance Tier-1 components from trusted, certified global manufacturers.",
+    icon: Truck,
+    color: "bg-blue-500"
+  },
+  {
+    title: "Installation & Commissioning",
+    desc: "Disciplined execution ensuring seamless system integration and performance readiness by certified engineers.",
+    icon: Zap,
+    color: "bg-amber-500"
+  },
+  {
+    title: "Project Management",
+    desc: "Structured oversight that aligns planning, coordination, and quality across all stages of the solar lifecycle.",
+    icon: PieChart,
+    color: "bg-purple-500"
+  },
+  {
+    title: "Operation & Maintenance",
+    desc: "Lifecycle-focused support ensuring consistent performance, real-time monitoring, and operational stability.",
+    icon: ShieldCheck,
+    color: "bg-rose-500"
+  },
+  {
+    title: "Turnkey Solar Solutions",
+    desc: "Complete solar infrastructure delivery under a single accountable partner. From concept to power generation.",
+    icon: Layers,
+    color: "bg-cyan-500"
+  }
+];
 
 export default function WhatWeDo() {
+  const navigate = useNavigate();
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-grey-900 leading-tight mb-6">
-            What Do We Carry Out?
-          </h2>
-          <p className="text-lg text-grey-600 max-w-3xl mx-auto">
-            We offer full-scope solar energy solutions that enable businesses, industries, and households to transition to clean, sustainable power. Operating with a fully integrated solar EPC framework, we oversee every phase of your solar journey from energy procurement, installation, and commissioning to project management, turnkey solar execution, operation & maintenance (O&M) services, and long-term asset support. We design and implement customized solar power systems, including on-grid, off-grid, and hybrid solutions, tailored to meet diverse energy requirements.
-          </p>
-        </motion.div>
+    <section className="section-padding bg-white relative overflow-hidden noise-overlay">
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+      
+      <div className="container-wide relative z-10">
+        <div className="text-center mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-6 font-black"
+          >
+            What Do We <span className="text-primary italic">Carry Out?</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-grey-500 max-w-4xl mx-auto"
+          >
+            We offer full-scope solar energy solutions that enable businesses and industries to transition to clean, 
+            sustainable power. Our integrated framework oversees every phase of your solar journey.
+          </motion.p>
+        </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            {
-              title: "Engineering & System Design",
-              desc: "Data-driven design strategies tailored to maximize system efficiency and long-term output."
-            },
-            {
-              title: "Procurement & Supply Chain",
-              desc: "Strategic sourcing of high-performance components from trusted, certified manufacturers."
-            },
-            {
-              title: "Installation & Commissioning",
-              desc: "Disciplined execution ensuring seamless system integration and performance readiness."
-            },
-            {
-              title: "Project Management",
-              desc: "Structured oversight that aligns planning, coordination, and quality across all stages."
-            },
-            {
-              title: "Operation & Maintenance (O&M)",
-              desc: "Lifecycle-focused support ensuring consistent performance and operational stability."
-            },
-            {
-              title: "Turnkey Solar Solutions",
-              desc: "Complete solar infrastructure delivery under a single accountable partner."
-            }
-          ].map((item, index) => (
+          {activities.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-grey-50 p-6 rounded-xl border border-grey-200 hover:shadow-lg transition-shadow"
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group p-8 rounded-[32px] bg-grey-50 border border-grey-100 hover:bg-white hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-500"
             >
-              <CheckCircle className="w-8 h-8 text-primary mb-4" />
-              <h3 className="text-xl font-bold text-grey-900 mb-3">{item.title}</h3>
-              <p className="text-grey-600">{item.desc}</p>
+              <div className={`${item.color} w-14 h-14 rounded-2xl flex items-center justify-center mb-8 shadow-lg group-hover:rotate-12 transition-transform duration-500`}>
+                <item.icon className="w-7 h-7 text-white" />
+              </div>
+              <h3 className="text-lg font-bold text-grey-900 mb-4 group-hover:text-primary transition-colors">{item.title}</h3>
+              <p className="text-grey-500 leading-relaxed font-medium mb-6 text-sm">
+                {item.desc}
+              </p>
+              <div className="flex items-center gap-2 text-primary font-bold text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-2">
+                Learn Details <ArrowRight className="w-3.5 h-3.5" />
+              </div>
             </motion.div>
           ))}
         </div>
@@ -67,11 +98,14 @@ export default function WhatWeDo() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-center mt-12"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-center mt-16"
         >
-          <button className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white rounded-full font-bold text-lg hover:bg-primary-dark transition-all shadow-xl shadow-primary/20">
-            Learn More About Our Services
+          <button 
+            onClick={() => navigate('/services')}
+            className="inline-flex items-center gap-3 px-8 py-4 bg-grey-900 text-white rounded-full font-black text-sm hover:bg-primary transition-all shadow-xl hover:shadow-primary/30 active:scale-95"
+          >
+            View All Services
             <ArrowRight className="w-5 h-5" />
           </button>
         </motion.div>

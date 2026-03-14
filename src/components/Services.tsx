@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Zap, Home, Shield, Droplets, Factory, ArrowUpRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
 
 const servicesData = [
@@ -64,10 +65,11 @@ const itemVariants = {
 };
 
 export default function Services() {
+  const navigate = useNavigate();
 
   return (
-    <section id="services" className="py-24 bg-bg-light">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="section-padding bg-white relative">
+      <div className="container-wide">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -76,11 +78,11 @@ export default function Services() {
           className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
         >
           <div className="max-w-2xl">
-            <h2 className="text-primary font-bold tracking-widest uppercase text-sm mb-4">Our Services</h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="text-primary font-bold uppercase tracking-[0.3em] text-xs mb-4">Our Services</h2>
+            <h3 className="leading-tight">
               Complete Solar Power Solutions | Engineering to Maintenance
             </h3>
-            <p className="text-lg text-slate-600 mt-4">
+            <p className="text-grey-500 mt-6">
               Our expertise includes large-scale EPC projects, accurate installation and commissioning, professional project management, and dependable maintenance services that keep solar plants running at their best.
             </p>
           </div>
@@ -126,6 +128,7 @@ export default function Services() {
                 </p>
                 
                 <button 
+                  onClick={() => navigate('/services')}
                   className="flex items-center gap-2 font-bold text-primary group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary rounded-md px-2 py-1 -ml-2"
                   aria-label={`Learn more about ${service.title}`}
                 >
